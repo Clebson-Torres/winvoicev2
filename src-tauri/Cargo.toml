@@ -1,0 +1,31 @@
+[package]
+name = "winvoice"
+version = "0.2.0"
+edition = "2021"
+description = "Secure browser-action shell for WinVoice."
+
+[lib]
+name = "winvoice_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[package.metadata]
+
+[build-dependencies]
+tauri-build = { version = "2.0", features = [] }
+
+[dependencies]
+cpal = "0.17.3"
+dasp = "0.11"
+open = "5.3"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tauri = { version = "2.0", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2.3.1"
+tauri-plugin-positioner = "2.3.1"
+tauri-plugin-single-instance = "2.4.0"
+tauri-plugin-store = "2.4.2"
+thiserror = "2.0"
+url = "2.5"
+vosk = "0.3.1"
+whisper-rs = "0.16.0"

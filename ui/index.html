@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WinVoice</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="settings-shell">
+      <header class="hero-card">
+        <div>
+          <p class="eyebrow">WinVoice residente</p>
+          <h1>Configure uma vez. Ative por atalho. Execute por voz.</h1>
+          <p class="hero-copy">
+            A janela principal agora cuida apenas das configuracoes. O app pode
+            ficar residente na bandeja, escutar a hotword em background e abrir
+            um overlay discreto de execucao quando voce fala.
+          </p>
+        </div>
+
+        <div class="hero-status">
+          <div class="hero-pill">
+            <span>Escuta</span>
+            <strong id="listenerStatusBadge">desligada</strong>
+          </div>
+          <div class="hero-pill">
+            <span>Overlay</span>
+            <strong id="overlayStatusBadge">oculto</strong>
+          </div>
+          <button id="saveSettingsButton" class="button button-primary">
+            Salvar e aplicar
+          </button>
+        </div>
+      </header>
+
+      <section class="grid">
+        <article class="card">
+          <div class="card-heading">
+            <div>
+              <p class="section-kicker">LLM</p>
+              <h2>Ollama local</h2>
+            </div>
+            <button id="refreshModelsButton" class="button button-secondary">
+              Atualizar modelos
+            </button>
+          </div>
+
+          <label class="field">
+            <span>Endpoint</span>
+            <input
+              id="ollamaBaseUrlInput"
+              class="text-input"
+              type="url"
+              placeholder="http://127.0.0.1:11434"
+            />
+          </label>
+
+          <label class="field">
+            <span>Modelo detectado</span>
+            <select id="ollamaModelSelect" class="text-input">
+              <option value="">Nenhum modelo carregado</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Modelo manual</span>
+            <input
+              id="ollamaModelInput"
+              class="text-input"
+              type="text"
+              placeholder="Ex.: llama3.2"
+            />
+          </label>
+
+          <p id="ollamaFeedback" class="support-text">
+            O WinVoice consulta o Ollama local para listar os modelos disponiveis.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-heading">
+            <div>
+              <p class="section-kicker">Voz</p>
+              <h2>Hotword e reconhecimento</h2>
+            </div>
+            <div class="card-actions">
+              <button id="installVoskButton" class="button button-secondary">
+                Baixar Vosk PT-BR
+              </button>
+              <button id="installWhisperButton" class="button button-secondary">
+                Baixar Whisper Base
+              </button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Engine de STT</span>
+            <select id="sttEngineSelect" class="text-input">
+              <option value="vosk">Vosk</option>
+              <option value="whisper">Whisper local</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Palavra gatilho</span>
+            <input
+              id="hotwordInput"
+              class="text-input"
+              type="text"
+              placeholder="computador"
+            />
+          </label>
+
+          <label class="field">
+            <span>Caminho do modelo Vosk</span>
+            <input
+              id="voskModelPathInput"
+              class="text-input"
+              type="text"
+              placeholder="Opcional. Deixe vazio para usar a deteccao automatica."
+            />
+          </label>
+
+          <label class="field">
+            <span>Caminho do modelo Whisper</span>
+            <input
+              id="whisperModelPathInput"
+              class="text-input"
+              type="text"
+              placeholder="Opcional. Deixe vazio para usar a deteccao automatica."
+            />
+          </label>
+
+          <div class="status-stack">
+            <p id="voskStatusText" class="support-text">Modelo Vosk ainda nao verificado.</p>
+            <p id="whisperStatusText" class="support-text">
+              Modelo Whisper ainda nao verificado.
+            </p>
+            <p id="microphoneStatusText" class="support-text">
+              Estado do microfone ainda nao verificado.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-heading">
+            <div>
+              <p class="section-kicker">Atalho e Background</p>
+              <h2>Acionamento residente</h2>
+            </div>
+            <button id="toggleListenerButton" class="button button-secondary">
+              Alternar escuta
+            </button>
+          </div>
+
+          <label class="field">
+            <span>Atalho global</span>
+            <input
+              id="globalShortcutInput"
+              class="text-input"
+              type="text"
+              placeholder="ctrl+super+i"
+            />
+          </label>
+
+          <label class="toggle-row" for="backgroundListeningCheckbox">
+            <input id="backgroundListeningCheckbox" type="checkbox" />
+            <span>Deixar a escuta em background ativada</span>
+          </label>
+
+          <label class="toggle-row" for="closeToTrayCheckbox">
+            <input id="closeToTrayCheckbox" type="checkbox" />
+            <span>Ao fechar a janela, manter o app na bandeja</span>
+          </label>
+
+          <p class="support-text">
+            Atalho padrao: <strong>Ctrl + Win + I</strong>. Ele liga ou desliga a
+            escuta em background, mas a hotword continua obrigatoria.
+          </p>
+        </article>
+
+        <article class="card diagnostics-card">
+          <div class="card-heading">
+            <div>
+              <p class="section-kicker">Diagnostico</p>
+              <h2>Estado atual do runtime</h2>
+            </div>
+            <button id="refreshRuntimeButton" class="button button-secondary">
+              Atualizar agora
+            </button>
+          </div>
+
+          <div class="diagnostics-grid">
+            <div class="diagnostic-pill">
+              <span>Ollama</span>
+              <strong id="diagnosticOllama">desconhecido</strong>
+            </div>
+            <div class="diagnostic-pill">
+              <span>Vosk</span>
+              <strong id="diagnosticVosk">desconhecido</strong>
+            </div>
+            <div class="diagnostic-pill">
+              <span>Whisper</span>
+              <strong id="diagnosticWhisper">desconhecido</strong>
+            </div>
+            <div class="diagnostic-pill">
+              <span>Microfone</span>
+              <strong id="diagnosticMicrophone">desconhecido</strong>
+            </div>
+            <div class="diagnostic-pill">
+              <span>Overlay</span>
+              <strong id="diagnosticOverlay">oculto</strong>
+            </div>
+          </div>
+
+          <div class="runtime-panel">
+            <p class="runtime-label">Status do listener</p>
+            <p id="runtimeStatusText" class="runtime-copy">
+              Aguardando sincronizacao com o backend.
+            </p>
+          </div>
+
+          <div class="runtime-panel">
+            <p class="runtime-label">Ultima transcricao</p>
+            <pre id="runtimeTranscriptOutput" class="runtime-output">
+Nenhuma transcricao registrada.
+            </pre>
+          </div>
+
+          <div class="runtime-panel">
+            <p class="runtime-label">Plano atual</p>
+            <pre id="runtimeActionOutput" class="runtime-output">
+Nenhum plano de execucao disponivel.
+            </pre>
+          </div>
+
+          <div class="runtime-panel">
+            <p class="runtime-label">Resultado final</p>
+            <pre id="runtimeResultOutput" class="runtime-output">
+Nenhum resultado registrado.
+            </pre>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

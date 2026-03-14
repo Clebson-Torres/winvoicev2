@@ -9,6 +9,11 @@ ehthumbs.db
 # Pasta padrão do venv
 venv/
 .venv/
+node_modules/
+src-tauri/target/
+dist/
+*.tsbuildinfo
+msedgedriver.exe
 
 
 # Arquivos de Pacote Python
@@ -43,8 +48,9 @@ share/python-wheels/
 
 # Logs e Dados Gerados (se houver)
 *.log
-*.txt # Se você gerar arquivos de texto temporários ou de log
-output/ # Se você tiver uma pasta para saídas geradas
+*.txt
+output/
+logs/
 
 # Arquivos de configuração sensíveis (se você os tiver)
 # Exemplo: se você salvar chaves de API em um arquivo .env

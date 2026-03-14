@@ -1,0 +1,21 @@
+{
+  "name": "winvoice",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "test:ui": "node --test tests/ui.test.mjs",
+    "build:e2e:desktop": "cd src-tauri && cargo tauri build --debug --no-bundle",
+    "test:e2e:desktop": "npm run build:e2e:desktop && node --test e2e-tests/desktop.e2e.mjs",
+    "test": "npm run test:ui && cargo test --manifest-path src-tauri/Cargo.toml"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.8.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.8.0",
+    "jsdom": "^26.1.0",
+    "selenium-webdriver": "^4.31.0"
+  }
+}

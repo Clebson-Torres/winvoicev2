@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WinVoice Overlay</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="overlay-body">
+    <main class="overlay-chat-shell" aria-live="polite">
+      <header class="overlay-chat-header">
+        <p class="overlay-kicker">WinVoice</p>
+        <p class="overlay-chat-caption">Assistente em execucao</p>
+      </header>
+
+      <section id="overlayMessages" class="overlay-messages">
+        <article class="overlay-message overlay-message-system">
+          <p class="overlay-message-body">ouvindo...</p>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="./overlay.js"></script>
+  </body>
+</html>
