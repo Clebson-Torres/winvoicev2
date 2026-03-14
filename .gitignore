@@ -11,6 +11,7 @@ venv/
 .venv/
 node_modules/
 src-tauri/target/
+src-tauri/vendor/
 dist/
 *.tsbuildinfo
 msedgedriver.exe
