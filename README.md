@@ -30,7 +30,6 @@ WinVoice agora funciona como um utilitario residente em `Hybrid Tauri`: a janela
 - [`src-tauri/src/runtime.rs`](C:/Users/clebs/Desktop/Rust/WinVoice/src-tauri/src/runtime.rs) centraliza runtime residente, tray, atalho global, configuracao persistida e diagnosticos
 - [`src-tauri/src/settings.rs`](C:/Users/clebs/Desktop/Rust/WinVoice/src-tauri/src/settings.rs) persiste o estado da app com `tauri-plugin-store`
 - [`src-tauri/src/system.rs`](C:/Users/clebs/Desktop/Rust/WinVoice/src-tauri/src/system.rs) prepara a arquitetura para executores Windows, Linux e macOS nas proximas fases
-- [`main.py`](C:/Users/clebs/Desktop/Rust/WinVoice/main.py) e os demais arquivos Python sao o app legado
 
 ## Politica Web v1
 

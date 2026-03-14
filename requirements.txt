@@ -1,6 +1,0 @@
-pyttsx3
-langchain-ollama
-langchain
-SpeechRecognition
-pyaudio
-PyQt5
